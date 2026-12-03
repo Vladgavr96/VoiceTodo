@@ -1,0 +1,26 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets and local data
+.env
+data/
+
+# Node (track B)
+node_modules/
+dist/
+
+# Eval run reports (may contain transcripts)
+eval/reports/
