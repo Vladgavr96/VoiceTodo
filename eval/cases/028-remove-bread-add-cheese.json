@@ -1,0 +1,43 @@
+{
+  "id": "028-remove-bread-add-cheese",
+  "description": "Просьба удалить покупку — задача с проверкой, новая покупка — обычный черновик",
+  "tags": [
+    "edit_request",
+    "shopping",
+    "multi_action"
+  ],
+  "text": "Удали из списка покупок хлеб, я его уже купил. И добавь сыр.",
+  "recorded_at": "2027-01-12T18:50:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Удалить хлеб из списка покупок",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": true
+      },
+      {
+        "kind": "shopping",
+        "title_hint": "Сыр",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

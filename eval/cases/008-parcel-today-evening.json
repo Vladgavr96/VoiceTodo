@@ -1,0 +1,33 @@
+{
+  "id": "008-parcel-today-evening",
+  "description": "«Напомни сегодня в шесть вечера»: due_at равно reminder_at в тот же день",
+  "tags": [
+    "reminder_with_time",
+    "relative_date"
+  ],
+  "text": "Напомни сегодня в шесть вечера забрать посылку на почте.",
+  "recorded_at": "2026-12-12T14:10:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Забрать посылку на почте",
+        "category": "Быт",
+        "due_date": null,
+        "due_at": "2026-12-12T18:00",
+        "reminder_at": "2026-12-12T18:00",
+        "needs_review": false
+      }
+    ]
+  }
+}

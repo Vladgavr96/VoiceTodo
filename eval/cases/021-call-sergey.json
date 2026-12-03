@@ -1,0 +1,32 @@
+{
+  "id": "021-call-sergey",
+  "description": "Звонок Сергею: неясно, работа или личное — категория null без проверки",
+  "tags": [
+    "ambiguous_category"
+  ],
+  "text": "Позвонить Сергею насчёт субботы.",
+  "recorded_at": "2027-01-06T10:00:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Позвонить Сергею насчёт субботы",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "013-laptop-backup-thursday",
+  "description": "Напоминание со временем на четверг, английское слово backup и неочевидная категория",
+  "tags": [
+    "mixed_language",
+    "reminder_with_time",
+    "weekday",
+    "ambiguous_category"
+  ],
+  "text": "Напомни в четверг в девять утра сделать backup ноутбука.",
+  "recorded_at": "2026-12-16T21:40:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Сделать backup ноутбука",
+        "category": null,
+        "due_date": null,
+        "due_at": "2026-12-17T09:00",
+        "reminder_at": "2026-12-17T09:00",
+        "needs_review": false
+      }
+    ]
+  }
+}

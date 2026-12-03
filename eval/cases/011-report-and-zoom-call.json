@@ -1,0 +1,45 @@
+{
+  "id": "011-report-and-zoom-call",
+  "description": "Смешение языков: report до пятницы и созвон в zoom завтра в три часа дня",
+  "tags": [
+    "mixed_language",
+    "multi_action",
+    "weekday",
+    "relative_date",
+    "due_without_reminder"
+  ],
+  "text": "Отправить report по проекту до пятницы. И назначить созвон в zoom с командой на завтра в три часа дня.",
+  "recorded_at": "2026-12-15T11:00:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Отправить report по проекту",
+        "category": "Работа",
+        "due_date": "2026-12-18",
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      },
+      {
+        "kind": "task",
+        "title_hint": "Созвон в zoom с командой",
+        "category": "Работа",
+        "due_date": null,
+        "due_at": "2026-12-16T15:00",
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

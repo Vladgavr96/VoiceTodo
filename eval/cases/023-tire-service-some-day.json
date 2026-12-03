@@ -1,0 +1,32 @@
+{
+  "id": "023-tire-service-some-day",
+  "description": "Размытый срок «на днях»: даты null, нужна проверка",
+  "tags": [
+    "ambiguous_date"
+  ],
+  "text": "Как-нибудь на днях заехать на шиномонтаж.",
+  "recorded_at": "2027-01-07T12:15:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Заехать на шиномонтаж",
+        "category": "Быт",
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": true
+      }
+    ]
+  }
+}

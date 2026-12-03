@@ -1,0 +1,43 @@
+{
+  "id": "012-airpods-case-usb-c",
+  "description": "Покупки с английскими названиями товаров — две покупки без категории",
+  "tags": [
+    "mixed_language",
+    "shopping",
+    "multi_action"
+  ],
+  "text": "Купить AirPods case и зарядку USB-C.",
+  "recorded_at": "2026-12-16T13:00:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "shopping",
+        "title_hint": "AirPods case",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      },
+      {
+        "kind": "shopping",
+        "title_hint": "Зарядка USB-C",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

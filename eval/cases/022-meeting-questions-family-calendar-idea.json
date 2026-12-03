@@ -1,0 +1,43 @@
+{
+  "id": "022-meeting-questions-family-calendar-idea",
+  "description": "Задача с неочевидной категорией и идея, которая остаётся заметкой",
+  "tags": [
+    "ambiguous_category",
+    "idea",
+    "multi_action"
+  ],
+  "text": "Подготовить список вопросов к встрече. И вот идея, завести общий календарь для всей семьи.",
+  "recorded_at": "2027-01-06T19:30:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Подготовить список вопросов к встрече",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      },
+      {
+        "kind": "note",
+        "title_hint": "Общий календарь для всей семьи",
+        "category": "Идеи",
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

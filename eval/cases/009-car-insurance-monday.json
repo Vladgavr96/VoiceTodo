@@ -1,0 +1,33 @@
+{
+  "id": "009-car-insurance-monday",
+  "description": "«Напомни в понедельник» без времени: due_date, напоминание null, нужна проверка",
+  "tags": [
+    "reminder_without_time",
+    "weekday"
+  ],
+  "text": "Напомни в понедельник продлить страховку на машину.",
+  "recorded_at": "2026-12-13T20:00:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Продлить страховку на машину",
+        "category": "Быт",
+        "due_date": "2026-12-14",
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "005-milk-no-kefir",
+  "description": "Исправление покупки: «молоко, хотя нет, кефир» даёт одну покупку кефира",
+  "tags": [
+    "correction",
+    "shopping"
+  ],
+  "text": "Купить молоко, хотя нет, кефир.",
+  "recorded_at": "2026-12-09T18:05:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "shopping",
+        "title_hint": "Кефир",
+        "category": null,
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

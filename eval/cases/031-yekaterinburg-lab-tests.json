@@ -1,0 +1,34 @@
+{
+  "id": "031-yekaterinburg-lab-tests",
+  "description": "Часовой пояс Екатеринбурга: время напоминания местное для пояса записи",
+  "tags": [
+    "timezone",
+    "reminder_with_time",
+    "relative_date"
+  ],
+  "text": "Завтра в восемь утра напомни сдать анализы.",
+  "recorded_at": "2027-01-13T22:30:00+05:00",
+  "sent_at": null,
+  "timezone": "Asia/Yekaterinburg",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Сдать анализы",
+        "category": "Здоровье",
+        "due_date": null,
+        "due_at": "2027-01-14T08:00",
+        "reminder_at": "2027-01-14T08:00",
+        "needs_review": false
+      }
+    ]
+  }
+}

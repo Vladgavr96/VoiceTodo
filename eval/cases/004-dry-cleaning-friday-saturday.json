@@ -1,0 +1,34 @@
+{
+  "id": "004-dry-cleaning-friday-saturday",
+  "description": "Исправление дня недели: «в пятницу, нет, в субботу» даёт субботу",
+  "tags": [
+    "correction",
+    "weekday",
+    "due_without_reminder"
+  ],
+  "text": "В пятницу, нет, в субботу забрать куртку из химчистки.",
+  "recorded_at": "2026-12-08T19:00:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "task",
+        "title_hint": "Забрать куртку из химчистки",
+        "category": "Быт",
+        "due_date": "2026-12-12",
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

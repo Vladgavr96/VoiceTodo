@@ -1,0 +1,32 @@
+{
+  "id": "003-weekend-ski-idea",
+  "description": "Идея с упоминанием выходных остаётся заметкой без срока",
+  "tags": [
+    "idea"
+  ],
+  "text": "Есть идея на выходные, можно было бы съездить за город покататься на лыжах. Просто запиши как мысль.",
+  "recorded_at": "2026-12-07T08:40:00+03:00",
+  "sent_at": null,
+  "timezone": "Europe/Moscow",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "note",
+        "title_hint": "Съездить за город покататься на лыжах",
+        "category": "Идеи",
+        "due_date": null,
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}

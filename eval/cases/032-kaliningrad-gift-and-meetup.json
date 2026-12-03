@@ -1,0 +1,47 @@
+{
+  "id": "032-kaliningrad-gift-and-meetup",
+  "description": "Калининград и смена дня: покупка на завтра и встреча в субботу от даты записи",
+  "tags": [
+    "timezone",
+    "day_change",
+    "multi_action",
+    "shopping",
+    "weekday",
+    "relative_date",
+    "due_without_reminder"
+  ],
+  "text": "Завтра купить подарок маме. И в субботу в двенадцать встреча с друзьями.",
+  "recorded_at": "2027-01-14T23:45:00+02:00",
+  "sent_at": "2027-01-15T09:00:00+02:00",
+  "timezone": "Europe/Kaliningrad",
+  "categories": [
+    "Быт",
+    "Работа",
+    "Здоровье",
+    "Финансы",
+    "Семья и личное",
+    "Идеи"
+  ],
+  "expected": {
+    "drafts": [
+      {
+        "kind": "shopping",
+        "title_hint": "Подарок маме",
+        "category": null,
+        "due_date": "2027-01-15",
+        "due_at": null,
+        "reminder_at": null,
+        "needs_review": false
+      },
+      {
+        "kind": "task",
+        "title_hint": "Встреча с друзьями",
+        "category": "Семья и личное",
+        "due_date": null,
+        "due_at": "2027-01-16T12:00",
+        "reminder_at": null,
+        "needs_review": false
+      }
+    ]
+  }
+}
