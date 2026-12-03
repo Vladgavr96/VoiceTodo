@@ -1,0 +1,2814 @@
+openapi: 3.1.0
+info:
+  title: VoiceTodo API
+  description: Voice organizer API. Errors follow RFC 9457 with an application `code`.
+  version: 0.1.0
+paths:
+  /api/health:
+    get:
+      tags:
+      - health
+      summary: Get Health
+      operationId: getHealth
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/readiness:
+    get:
+      tags:
+      - health
+      summary: Get Readiness
+      operationId: getReadiness
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+        '503':
+          description: A dependency is not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/auth/invites/accept:
+    post:
+      tags:
+      - auth
+      summary: Accept Invite
+      operationId: acceptInvite
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InviteAcceptRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/auth/login:
+    post:
+      tags:
+      - auth
+      summary: Login
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/auth/logout:
+    post:
+      tags:
+      - auth
+      summary: Logout
+      operationId: logout
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/me:
+    get:
+      tags:
+      - me
+      summary: Get Me
+      operationId: getMe
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/me/settings:
+    patch:
+      tags:
+      - me
+      summary: Update Settings
+      operationId: updateSettings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserSettingsPatch'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/sources/voice:
+    post:
+      tags:
+      - sources
+      summary: Create Voice Source
+      operationId: createVoiceSource
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_createVoiceSource'
+        required: true
+      responses:
+        '202':
+          description: Accepted and queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceAccepted'
+        '200':
+          description: Same client_id and content already accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceAccepted'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '415':
+          description: Unsupported Media Type
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/sources/text:
+    post:
+      tags:
+      - sources
+      summary: Create Text Source
+      operationId: createTextSource
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextSourceCreate'
+        required: true
+      responses:
+        '202':
+          description: Accepted and queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceAccepted'
+        '200':
+          description: Same client_id and content already accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceAccepted'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/sources:
+    get:
+      tags:
+      - sources
+      summary: List Sources
+      operationId: listSources
+      security:
+      - session: []
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            maxLength: 200
+          - type: 'null'
+          description: Opaque cursor from `next_cursor`.
+          title: Cursor
+        description: Opaque cursor from `next_cursor`.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourcePage'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/sources/{source_id}:
+    get:
+      tags:
+      - sources
+      summary: Get Source
+      operationId: getSource
+      security:
+      - session: []
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceDetail'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/sources/{source_id}/audio:
+    get:
+      tags:
+      - sources
+      summary: Get Source Audio
+      operationId: getSourceAudio
+      security:
+      - session: []
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      responses:
+        '200':
+          description: Original audio
+          content:
+            audio/webm:
+              schema:
+                type: string
+                format: binary
+            audio/mp4:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/sources/{source_id}/retry:
+    post:
+      tags:
+      - sources
+      summary: Retry Source
+      operationId: retrySource
+      security:
+      - session: []
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceSummary'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/sources/{source_id}/confirm:
+    post:
+      tags:
+      - sources
+      summary: Confirm Source
+      operationId: confirmSource
+      security:
+      - session: []
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfirmResult'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/items:
+    get:
+      tags:
+      - items
+      summary: List Items
+      operationId: listItems
+      security:
+      - session: []
+      parameters:
+      - name: kind
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/ItemKind'
+          - type: 'null'
+          title: Kind
+      - name: category_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+      - name: uncategorized
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: Only items without a category.
+          default: false
+          title: Uncategorized
+        description: Only items without a category.
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/TaskStatus'
+          - type: 'null'
+          title: Status
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            maxLength: 200
+          - type: 'null'
+          description: Opaque cursor from `next_cursor`.
+          title: Cursor
+        description: Opaque cursor from `next_cursor`.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemPage'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    post:
+      tags:
+      - items
+      summary: Create Item
+      operationId: createItem
+      security:
+      - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/items/{item_id}:
+    patch:
+      tags:
+      - items
+      summary: Update Item
+      operationId: updateItem
+      security:
+      - session: []
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Item Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemPatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    delete:
+      tags:
+      - items
+      summary: Delete Item
+      operationId: deleteItem
+      security:
+      - session: []
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Item Id
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/categories:
+    get:
+      tags:
+      - categories
+      summary: List Categories
+      operationId: listCategories
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryList'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+    post:
+      tags:
+      - categories
+      summary: Create Category
+      operationId: createCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/categories/{category_id}:
+    patch:
+      tags:
+      - categories
+      summary: Update Category
+      operationId: updateCategory
+      security:
+      - session: []
+      parameters:
+      - name: category_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Category Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/push/vapid-public-key:
+    get:
+      tags:
+      - push
+      summary: Get Vapid Public Key
+      operationId: getVapidPublicKey
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VapidPublicKey'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/push/subscriptions:
+    post:
+      tags:
+      - push
+      summary: Create Push Subscription
+      operationId: createPushSubscription
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushSubscriptionCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PushSubscription'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+  /api/push/subscriptions/{subscription_id}:
+    delete:
+      tags:
+      - push
+      summary: Delete Push Subscription
+      operationId: deletePushSubscription
+      security:
+      - session: []
+      parameters:
+      - name: subscription_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Subscription Id
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/export:
+    get:
+      tags:
+      - export
+      summary: Export Data
+      operationId: exportData
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - session: []
+components:
+  schemas:
+    Body_createVoiceSource:
+      properties:
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+          description: UUIDv7 created by the client; idempotency key of the source.
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+          description: RFC 3339 with offset.
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        file:
+          type: string
+          format: binary
+          contentMediaType: application/octet-stream
+          title: File
+          description: audio/webm (Opus) or audio/mp4 (AAC)
+      type: object
+      required:
+      - client_id
+      - recorded_at
+      - timezone
+      - file
+      title: Body_createVoiceSource
+    Category:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        name:
+          type: string
+          title: Name
+        description:
+          type: string
+          title: Description
+        position:
+          type: integer
+          title: Position
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - position
+      title: Category
+    CategoryCreate:
+      properties:
+        name:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Name
+        description:
+          type: string
+          maxLength: 300
+          title: Description
+          default: ''
+        position:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Position
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      title: CategoryCreate
+    CategoryList:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: CategoryList
+    CategoryPatch:
+      properties:
+        name:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+            maxLength: 300
+          - type: 'null'
+          title: Description
+        position:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Position
+      additionalProperties: false
+      type: object
+      title: CategoryPatch
+    ConfirmDraft:
+      properties:
+        draft_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Draft Id
+          description: Draft the item is based on; null for an item added by the user.
+        kind:
+          $ref: '#/components/schemas/ItemKind'
+        title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Title
+        description:
+          anyOf:
+          - type: string
+            maxLength: 4000
+          - type: 'null'
+          title: Description
+        category_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+        due_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Due Date
+        due_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Due At
+        reminder_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Reminder At
+      additionalProperties: false
+      type: object
+      required:
+      - draft_id
+      - kind
+      - title
+      title: ConfirmDraft
+    ConfirmRequest:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ConfirmDraft'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: ConfirmRequest
+      description: Final list of items. Proposed drafts that are not referenced are discarded.
+    ConfirmResult:
+      properties:
+        source_id:
+          type: string
+          format: uuid
+          title: Source Id
+        items:
+          items:
+            $ref: '#/components/schemas/Item'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - source_id
+      - items
+      title: ConfirmResult
+    Draft:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        state:
+          $ref: '#/components/schemas/DraftState'
+        kind:
+          $ref: '#/components/schemas/ItemKind'
+        title:
+          type: string
+          title: Title
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        category_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+        due_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Due Date
+        due_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Due At
+        reminder_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Reminder At
+        source_fragment:
+          type: string
+          title: Source Fragment
+        needs_review:
+          type: boolean
+          title: Needs Review
+        review_reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Review Reason
+        item_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Item Id
+          description: Item created from this draft on confirmation.
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - state
+      - kind
+      - title
+      - description
+      - category_id
+      - due_date
+      - due_at
+      - reminder_at
+      - source_fragment
+      - needs_review
+      - review_reason
+      - item_id
+      title: Draft
+    DraftState:
+      type: string
+      enum:
+      - proposed
+      - confirmed
+      - discarded
+      title: DraftState
+    ErrorCode:
+      type: string
+      enum:
+      - not_implemented
+      - validation_error
+      - unauthorized
+      - invalid_credentials
+      - invite_invalid
+      - forbidden_origin
+      - not_found
+      - method_not_allowed
+      - client_id_conflict
+      - invalid_state
+      - audio_too_large
+      - audio_too_long
+      - unsupported_audio_format
+      - text_too_long
+      - invalid_timezone
+      - rate_limited
+      - internal_error
+      title: ErrorCode
+    Export:
+      properties:
+        exported_at:
+          type: string
+          format: date-time
+          title: Exported At
+          description: RFC 3339 with offset.
+        user:
+          $ref: '#/components/schemas/Me'
+        categories:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+          title: Categories
+        items:
+          items:
+            $ref: '#/components/schemas/Item'
+          type: array
+          title: Items
+        sources:
+          items:
+            $ref: '#/components/schemas/ExportSource'
+          type: array
+          title: Sources
+      additionalProperties: false
+      type: object
+      required:
+      - exported_at
+      - user
+      - categories
+      - items
+      - sources
+      title: Export
+    ExportSource:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+        input_type:
+          $ref: '#/components/schemas/SourceInputType'
+        status:
+          $ref: '#/components/schemas/SourceStatus'
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+          description: RFC 3339 with offset.
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+          description: RFC 3339 with offset.
+        confirmed_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Confirmed At
+        error_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Code
+          description: Diagnostic code of the last failed stage.
+        transcript:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Transcript
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - client_id
+      - input_type
+      - status
+      - recorded_at
+      - timezone
+      - created_at
+      - confirmed_at
+      - error_code
+      - transcript
+      title: ExportSource
+    Health:
+      properties:
+        status:
+          type: string
+          title: Status
+          examples:
+          - ok
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      title: Health
+    InvalidParam:
+      properties:
+        name:
+          type: string
+          title: Name
+          description: Dotted path of the invalid field, e.g. `body.timezone`.
+        reason:
+          type: string
+          title: Reason
+      type: object
+      required:
+      - name
+      - reason
+      title: InvalidParam
+    InviteAcceptRequest:
+      properties:
+        invite_code:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Invite Code
+        name:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Name
+        password:
+          type: string
+          maxLength: 256
+          minLength: 8
+          title: Password
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+      additionalProperties: false
+      type: object
+      required:
+      - invite_code
+      - name
+      - password
+      - timezone
+      title: InviteAcceptRequest
+    Item:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        kind:
+          $ref: '#/components/schemas/ItemKind'
+        category_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+        title:
+          type: string
+          title: Title
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        status:
+          anyOf:
+          - $ref: '#/components/schemas/TaskStatus'
+          - type: 'null'
+          description: Only for tasks.
+        purchased:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Purchased
+          description: Only for shopping items.
+        due_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Due Date
+        due_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Due At
+        reminder:
+          anyOf:
+          - $ref: '#/components/schemas/Reminder'
+          - type: 'null'
+        source_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Source Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+          description: RFC 3339 with offset.
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+          description: RFC 3339 with offset.
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - kind
+      - category_id
+      - title
+      - description
+      - status
+      - purchased
+      - due_date
+      - due_at
+      - reminder
+      - source_id
+      - created_at
+      - updated_at
+      title: Item
+    ItemCreate:
+      properties:
+        kind:
+          $ref: '#/components/schemas/ItemKind'
+        title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Title
+        description:
+          anyOf:
+          - type: string
+            maxLength: 4000
+          - type: 'null'
+          title: Description
+        category_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+        status:
+          anyOf:
+          - $ref: '#/components/schemas/TaskStatus'
+          - type: 'null'
+        due_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Due Date
+        due_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Due At
+        reminder_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Reminder At
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - title
+      title: ItemCreate
+    ItemKind:
+      type: string
+      enum:
+      - task
+      - shopping
+      - note
+      title: ItemKind
+    ItemPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Item'
+          type: array
+          title: Items
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      - next_cursor
+      title: ItemPage
+    ItemPatch:
+      properties:
+        title:
+          anyOf:
+          - type: string
+            maxLength: 200
+            minLength: 1
+          - type: 'null'
+          title: Title
+        description:
+          anyOf:
+          - type: string
+            maxLength: 4000
+          - type: 'null'
+          title: Description
+        category_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Category Id
+        status:
+          anyOf:
+          - $ref: '#/components/schemas/TaskStatus'
+          - type: 'null'
+        purchased:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Purchased
+        due_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Due Date
+        due_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Due At
+        reminder_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Reminder At
+      additionalProperties: false
+      type: object
+      title: ItemPatch
+      description: Only fields present in the request change; `null` clears a field.
+    LoginRequest:
+      properties:
+        name:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Name
+        password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Password
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      - password
+      title: LoginRequest
+    Me:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        name:
+          type: string
+          title: Name
+        settings:
+          $ref: '#/components/schemas/UserSettings'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - name
+      - settings
+      title: Me
+    Problem:
+      properties:
+        type:
+          type: string
+          title: Type
+          description: URI reference of the problem type.
+          default: about:blank
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          maximum: 599.0
+          minimum: 400.0
+          title: Status
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        detail:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Detail
+        instance:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Instance
+        invalid_params:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/InvalidParam'
+            type: array
+          - type: 'null'
+          title: Invalid Params
+          description: Present for `validation_error`.
+      type: object
+      required:
+      - title
+      - status
+      - code
+      title: Problem
+      description: RFC 9457 Problem Details.
+      examples:
+      - code: audio_too_large
+        status: 413
+        title: Content Too Large
+        type: about:blank
+    PushSubscription:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+          description: RFC 3339 with offset.
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - created_at
+      title: PushSubscription
+    PushSubscriptionCreate:
+      properties:
+        endpoint:
+          type: string
+          maxLength: 2083
+          minLength: 1
+          format: uri
+          title: Endpoint
+        keys:
+          $ref: '#/components/schemas/PushSubscriptionKeys'
+      additionalProperties: false
+      type: object
+      required:
+      - endpoint
+      - keys
+      title: PushSubscriptionCreate
+    PushSubscriptionKeys:
+      properties:
+        p256dh:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: P256Dh
+        auth:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Auth
+      additionalProperties: false
+      type: object
+      required:
+      - p256dh
+      - auth
+      title: PushSubscriptionKeys
+    Readiness:
+      properties:
+        ready:
+          type: boolean
+          title: Ready
+        checks:
+          items:
+            $ref: '#/components/schemas/ReadinessCheck'
+          type: array
+          title: Checks
+      additionalProperties: false
+      type: object
+      required:
+      - ready
+      - checks
+      title: Readiness
+    ReadinessCheck:
+      properties:
+        name:
+          type: string
+          title: Name
+          examples:
+          - database
+        ok:
+          type: boolean
+          title: Ok
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      - ok
+      title: ReadinessCheck
+    Reminder:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        remind_at:
+          type: string
+          format: date-time
+          title: Remind At
+          description: RFC 3339 with offset.
+        state:
+          $ref: '#/components/schemas/ReminderState'
+        sent_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Sent At
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - remind_at
+      - state
+      - sent_at
+      title: Reminder
+    ReminderState:
+      type: string
+      enum:
+      - pending
+      - sent
+      - missed
+      - cancelled
+      title: ReminderState
+    SourceAccepted:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+          description: Server identifier of the source.
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+        status:
+          $ref: '#/components/schemas/SourceStatus'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - client_id
+      - status
+      title: SourceAccepted
+    SourceDetail:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+        input_type:
+          $ref: '#/components/schemas/SourceInputType'
+        status:
+          $ref: '#/components/schemas/SourceStatus'
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+          description: RFC 3339 with offset.
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+          description: RFC 3339 with offset.
+        confirmed_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Confirmed At
+        error_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Code
+          description: Diagnostic code of the last failed stage.
+        transcript:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Transcript
+          description: Recognized or typed text.
+        audio_mime_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Audio Mime Type
+        audio_duration_seconds:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Audio Duration Seconds
+        drafts:
+          items:
+            $ref: '#/components/schemas/Draft'
+          type: array
+          title: Drafts
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - client_id
+      - input_type
+      - status
+      - recorded_at
+      - timezone
+      - created_at
+      - confirmed_at
+      - error_code
+      - transcript
+      - audio_mime_type
+      - audio_duration_seconds
+      - drafts
+      title: SourceDetail
+    SourceInputType:
+      type: string
+      enum:
+      - voice
+      - text
+      title: SourceInputType
+    SourcePage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/SourceSummary'
+          type: array
+          title: Items
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      - next_cursor
+      title: SourcePage
+    SourceStatus:
+      type: string
+      enum:
+      - queued
+      - transcribing
+      - extracting
+      - ready_for_review
+      - failed
+      - cancelled
+      title: SourceStatus
+    SourceSummary:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+        input_type:
+          $ref: '#/components/schemas/SourceInputType'
+        status:
+          $ref: '#/components/schemas/SourceStatus'
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+          description: RFC 3339 with offset.
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+          description: RFC 3339 with offset.
+        confirmed_at:
+          anyOf:
+          - type: string
+            format: date-time
+            description: RFC 3339 with offset.
+          - type: 'null'
+          title: Confirmed At
+        error_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Code
+          description: Diagnostic code of the last failed stage.
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - client_id
+      - input_type
+      - status
+      - recorded_at
+      - timezone
+      - created_at
+      - confirmed_at
+      - error_code
+      title: SourceSummary
+    TaskStatus:
+      type: string
+      enum:
+      - planned
+      - in_progress
+      - done
+      - archived
+      title: TaskStatus
+    TextSourceCreate:
+      properties:
+        client_id:
+          type: string
+          format: uuid
+          title: Client Id
+          description: UUIDv7 created by the client; idempotency key of the source.
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+          description: RFC 3339 with offset.
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        text:
+          type: string
+          maxLength: 6000
+          minLength: 1
+          title: Text
+      additionalProperties: false
+      type: object
+      required:
+      - client_id
+      - recorded_at
+      - timezone
+      - text
+      title: TextSourceCreate
+    UserSettings:
+      properties:
+        timezone:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Timezone
+          description: IANA time zone name.
+          examples:
+          - Europe/Moscow
+        default_reminder_time:
+          type: string
+          pattern: ^([01]\d|2[0-3]):[0-5]\d$
+          title: Default Reminder Time
+          description: Wall-clock time `HH:MM`.
+      additionalProperties: false
+      type: object
+      required:
+      - timezone
+      - default_reminder_time
+      title: UserSettings
+    UserSettingsPatch:
+      properties:
+        timezone:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+            description: IANA time zone name.
+            examples:
+            - Europe/Moscow
+          - type: 'null'
+          title: Timezone
+        default_reminder_time:
+          anyOf:
+          - type: string
+            pattern: ^([01]\d|2[0-3]):[0-5]\d$
+            description: Wall-clock time `HH:MM`.
+          - type: 'null'
+          title: Default Reminder Time
+      additionalProperties: false
+      type: object
+      title: UserSettingsPatch
+    VapidPublicKey:
+      properties:
+        public_key:
+          type: string
+          title: Public Key
+          description: Application server key, base64url.
+      additionalProperties: false
+      type: object
+      required:
+      - public_key
+      title: VapidPublicKey
+  securitySchemes:
+    session:
+      type: apiKey
+      description: HttpOnly session cookie.
+      in: cookie
+      name: voicetodo_session

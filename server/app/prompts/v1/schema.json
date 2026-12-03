@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "DraftKind": {
+      "enum": [
+        "task",
+        "shopping",
+        "note"
+      ],
+      "title": "DraftKind",
+      "type": "string"
+    },
+    "ModelDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/DraftKind"
+        },
+        "title": {
+          "description": "Short clear title.",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Extra details from the message only; null if none.",
+          "title": "Description"
+        },
+        "category_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id of one of the given categories, or null when unclear.",
+          "title": "Category Id"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "description": "YYYY-MM-DD from the date table.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Due calendar date without time.",
+          "title": "Due Date"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "description": "YYYY-MM-DDTHH:MM, local time of the recording; date from the table.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Due moment, only if a time was said.",
+          "title": "Due At"
+        },
+        "reminder_at": {
+          "anyOf": [
+            {
+              "description": "YYYY-MM-DDTHH:MM, local time of the recording; date from the table.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reminder moment.",
+          "title": "Reminder At"
+        },
+        "source_fragment": {
+          "description": "Exact fragment of the transcript.",
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Source Fragment",
+          "type": "string"
+        },
+        "needs_review": {
+          "title": "Needs Review",
+          "type": "boolean"
+        },
+        "review_reason": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why review is needed.",
+          "title": "Review Reason"
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "description",
+        "category_id",
+        "due_date",
+        "due_at",
+        "reminder_at",
+        "source_fragment",
+        "needs_review",
+        "review_reason"
+      ],
+      "title": "ModelDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "drafts": {
+      "items": {
+        "$ref": "#/$defs/ModelDraft"
+      },
+      "maxItems": 20,
+      "title": "Drafts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "drafts"
+  ],
+  "title": "ModelResponse",
+  "type": "object"
+}
