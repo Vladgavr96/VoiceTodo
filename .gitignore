@@ -24,3 +24,6 @@ dist/
 
 # Eval run reports (may contain transcripts)
 eval/reports/
+
+# Source recordings for eval audio (only converted files are committed, ADR 0006)
+eval/audio/src/
