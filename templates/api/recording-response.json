@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "client_message_id": "0193f5a2-7c1e-7b3a-9d41-2f6c8e0a1b55",
+  "transcript": "напомни завтра в девять позвонить в банк и купить хлеб",
+  "categories_version": 5,
+  "items": [
+    {
+      "id": "0193f5a2-8d20-7c11-a3b4-5e6f7a8b9c01",
+      "type": "reminder",
+      "text": "Позвонить в банк",
+      "category_id": "work",
+      "remind_at": "2026-12-09T09:00:00+03:00",
+      "is_done": false,
+      "confidence": 0.93,
+      "needs_clarification": false,
+      "clarification_hint": null
+    },
+    {
+      "id": "0193f5a2-8d20-7c12-b4c5-6f7a8b9c0d12",
+      "type": "note",
+      "text": "Купить хлеб",
+      "category_id": "shopping",
+      "remind_at": null,
+      "is_done": false,
+      "confidence": 0.88,
+      "needs_clarification": false,
+      "clarification_hint": null
+    }
+  ]
+}

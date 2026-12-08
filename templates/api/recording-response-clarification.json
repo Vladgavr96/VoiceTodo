@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "client_message_id": "0193f5b0-1a2b-7c3d-8e4f-5a6b7c8d9e0f",
+  "transcript": "в пятницу напомни записаться к стоматологу",
+  "categories_version": 5,
+  "items": [
+    {
+      "id": "0193f5b0-2b3c-7d4e-9f5a-6b7c8d9e0f1a",
+      "type": "reminder",
+      "text": "Записаться к стоматологу",
+      "category_id": "health",
+      "remind_at": "2026-12-11T09:00:00+03:00",
+      "is_done": false,
+      "confidence": 0.71,
+      "needs_clarification": true,
+      "clarification_hint": "Время не названо, поставлено 09:00. В эту пятницу (11.12) или в следующую?"
+    }
+  ]
+}

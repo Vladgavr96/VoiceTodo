@@ -1,0 +1,13 @@
+{
+  "type": "/problems/validation_error",
+  "title": "Некорректный запрос",
+  "status": 422,
+  "detail": "Проверьте поля запроса.",
+  "code": "validation_error",
+  "errors": [
+    {
+      "loc": ["meta", "recorded_at"],
+      "type": "timezone_offset_required"
+    }
+  ]
+}

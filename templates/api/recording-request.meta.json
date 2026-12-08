@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "client_message_id": "0193f5a2-7c1e-7b3a-9d41-2f6c8e0a1b55",
+  "recorded_at": "2026-12-08T18:42:10+03:00",
+  "timezone": "Europe/Moscow",
+  "locale": "ru-RU",
+  "categories_version": 5,
+  "audio": {
+    "mime_type": "audio/webm",
+    "duration_ms": 5400
+  }
+}

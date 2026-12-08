@@ -1,0 +1,11 @@
+{
+  "version": 6,
+  "category": {
+    "id": "0193f5d2-4d5e-7f6a-b17c-8d9e0f1a2b3c",
+    "name": "Дача",
+    "description": "Дела по даче: посадки, ремонт, покупки для участка",
+    "is_system": false,
+    "color": "#43A047",
+    "icon": "home"
+  }
+}

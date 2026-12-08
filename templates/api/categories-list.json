@@ -1,0 +1,53 @@
+{
+  "version": 5,
+  "categories": [
+    {
+      "id": "work",
+      "name": "Работа",
+      "description": "Рабочие задачи, встречи, звонки по работе",
+      "is_system": true,
+      "color": "#1E88E5",
+      "icon": "work"
+    },
+    {
+      "id": "personal",
+      "name": "Личное",
+      "description": "Семья, друзья, подарки, дом, личные дела",
+      "is_system": true,
+      "color": "#8E24AA",
+      "icon": "person"
+    },
+    {
+      "id": "shopping",
+      "name": "Покупки",
+      "description": "Что нужно купить: продукты, вещи, товары для дома",
+      "is_system": true,
+      "color": "#FB8C00",
+      "icon": "cart"
+    },
+    {
+      "id": "health",
+      "name": "Здоровье",
+      "description": "Врачи, лекарства, анализы, спорт",
+      "is_system": true,
+      "color": "#E53935",
+      "icon": "health"
+    },
+    {
+      "id": "other",
+      "name": "Другое",
+      "description": "Всё, что не подходит к остальным категориям",
+      "is_system": true,
+      "color": "#757575",
+      "icon": "other"
+    },
+    {
+      "id": "0193f5d2-4d5e-7f6a-b17c-8d9e0f1a2b3c",
+      "name": "Дача",
+      "description": "Дела по даче: посадки, ремонт, покупки для участка",
+      "is_system": false,
+      "color": "#43A047",
+      "icon": "home"
+    }
+  ]
+}

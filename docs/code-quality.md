@@ -64,8 +64,8 @@
 ### Ветки и коммиты
 
 - Ветка `main` всегда проходит единую проверку.
-- Работа ведётся в ветке задачи: `a2/step-5-confirm-drafts`, `b2/outbox-retry`. Имя — этап и краткое описание по-английски.
-- Сообщения коммитов — по-английски в стиле Conventional Commits: `feat(api): add source confirm endpoint`, `fix(outbox): keep record on 409`, `docs: add ADR on list pagination`, `test:`, `refactor:`, `chore:`.
+- Работа ведётся в ветке задачи: `a2/step-5-recording-processing`, `b2/outbox-retry`. Имя — этап и краткое описание по-английски.
+- Сообщения коммитов — по-английски в стиле Conventional Commits: `feat(api): add recording processing endpoint`, `fix(outbox): keep record on 409`, `docs: add ADR on list pagination`, `test:`, `refactor:`, `chore:`.
 - Один коммит — одно логическое изменение, после которого проходит проверка. Изменение контракта API — один коммит вместе с сервером, клиентом и тестами (см. [api-contract.md](api-contract.md)).
 - В теле коммита — зачем сделано изменение и ссылка на шаг этапа или ADR.
 

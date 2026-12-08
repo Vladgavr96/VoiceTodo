@@ -1,0 +1,7 @@
+{
+  "type": "/problems/audio_too_long",
+  "title": "Запись слишком длинная",
+  "status": 413,
+  "detail": "Длительность записи больше 120 секунд.",
+  "code": "audio_too_long"
+}
