@@ -6,7 +6,7 @@
 
 1. **ТЗ и принятые ADR** (`docs/adr/`) — требования и архитектурные решения. Более новый ADR может заменить решение ТЗ, но только явно.
 2. **Эти документы** — правила работы: процесс, стиль, проверки, запреты.
-3. **План этапа** (`docs/stages/`) — конкретные шаги текущей работы.
+3. **Epic этапа, его планы и tasks** (`docs/stages/`) — объём этапа и конкретные шаги текущей работы.
 4. **Формулировка задачи** от человека — уточняет шаг, но не отменяет правил 1–2 молча.
 
 Если источники противоречат друг другу, агент **останавливается и спрашивает**. Самостоятельно выбирать одну из сторон запрещено.
@@ -40,7 +40,8 @@
 | [security.md](security.md) | Аутентификация, авторизация, загрузка файлов, секреты, заголовки, внешние вызовы |
 | [dependencies.md](dependencies.md) | Добавление, обновление или удаление зависимости |
 | [operations.md](operations.md) | Службы Windows, развёртывание, резервное копирование, административные команды |
-| [documentation.md](documentation.md) | Когда и как обновлять документацию, шаблоны ADR и этапов |
+| [documentation.md](documentation.md) | Когда и как обновлять документацию, шаблон ADR |
+| [stages.md](stages.md) | Подготовка и исполнение этапов: `epic.md`, `plan.md`, `tasks.md`, команда «Выполни пункт N» |
 
 ## Целевая структура репозитория
 
@@ -50,7 +51,8 @@ AGENTS.md                                Краткая инструкция а�
 docs/
   *.md                                   Эти правила
   adr/                                   Записи архитектурных решений
-  stages/                                Планы этапов А0–А6, Б1–Б6
+  stages/<код>-<slug>/                   Этапы А0–А6, Б1–Б6: epic.md
+    <NN>-<slug>/                         Планы этапа: plan.md и tasks.md
   openapi.yaml                           Контракт API (генерируется сервером, коммитится)
   runbook.md                             Инструкции на случай сбоев
 templates/                               Образцы сообщений клиент ↔ сервер (ADR 0005)
@@ -63,12 +65,13 @@ server/                                  Python: FastAPI, обработчик, 
     domain/     Бизнес-правила без ввода-вывода
     db/         Модели SQLAlchemy, репозитории с фильтрацией по user_id
     pipeline/   Задания обработки; интерфейсы Transcriber и Extractor
-    adapters/   faster-whisper, Ollama, Web Push, файловое хранилище
+    adapters/   faster-whisper, Ollama, файловое хранилище
     prompts/    Версионированные инструкции и JSON-схемы для модели
   migrations/
   tests/
-web/                                     PWA: React + TypeScript + Vite (трек Б)
-  src/{api,outbox,recording,screens,sw}
+web/                                     Android-приложение: Capacitor + React + TypeScript + Vite (трек Б, ADR 0006)
+  android/                               Нативный проект Capacitor
+  src/{api,outbox,recording,reminders,native,screens}
   tests/  e2e/
 eval/                                    Контрольный набор: cases/, audio/ (без личных записей)
 scripts/                                 check.ps1 / check.sh, dev_client, export_openapi

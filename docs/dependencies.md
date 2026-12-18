@@ -13,7 +13,6 @@
 | БД | `sqlalchemy[asyncio]`, `psycopg[binary]`, `alembic` |
 | Задания | `procrastinate` |
 | Безопасность | `argon2-cffi` |
-| Push | `pywebpush` |
 | Модели | `faster-whisper`, `httpx` (клиент Ollama) |
 | Время | `tzdata` |
 | Экспорт контракта | `pyyaml` |
@@ -24,13 +23,14 @@
 | Назначение | Пакеты |
 |---|---|
 | Основа | `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `dexie` |
-| Сборка и PWA | `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`, `typescript` |
+| Сборка | `vite`, `@vitejs/plugin-react`, `typescript` |
+| Android (ADR 0006) | `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, `@capacitor/app`, `@capacitor/local-notifications`; плагин защищённого хранилища (Keystore) — выбирается по правилам ниже |
 | Контракт | `openapi-typescript` |
 | Разработка | `vitest`, `fake-indexeddb`, `msw`, `@playwright/test`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, `prettier` |
 
 ### Системные программы (устанавливает человек)
 
-Python 3.12, uv, Node.js LTS, Docker Desktop, ffmpeg, Ollama, драйвер NVIDIA, CUDA/cuDNN (при GPU-распознавании), Tailscale, NSSM. Агент их **не устанавливает** и не обновляет (см. [agent-workflow.md](agent-workflow.md#1-границы-рабочей-области)); если что-то отсутствует, сообщает и даёт команду для человека.
+Python 3.12, uv, Node.js LTS, JDK 17+, Android SDK (Android Studio), Docker Desktop, ffmpeg, Ollama, драйвер NVIDIA, CUDA/cuDNN (при GPU-распознавании), Tailscale, NSSM. Агент их **не устанавливает** и не обновляет (см. [agent-workflow.md](agent-workflow.md#1-границы-рабочей-области)); если что-то отсутствует, сообщает и даёт команду для человека.
 
 ## Добавление зависимости
 
