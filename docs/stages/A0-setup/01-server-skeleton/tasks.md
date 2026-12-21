@@ -1,0 +1,127 @@
+# А0-01. Каркас сервера и единая проверка — tasks
+
+**План:** [plan.md](plan.md) · **Epic:** [epic.md](../epic.md)
+
+## Сводка
+
+| № | Тип | Статус | Пункт |
+|---|---|---|---|
+| 1 | impl | [ ] | Ветка плана, `.gitignore` и `.gitattributes` |
+| 2 | impl | [ ] | uv-проект, ruff, mypy, pytest и настройки |
+| 3 | impl | [ ] | `app/runtime.py` и `tests/conftest.py` |
+| 4 | impl | [ ] | Приложение, `GET /v1/health` и точка входа `python -m app` |
+| 5 | impl | [ ] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
+| 6 | check | [ ] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
+| 7 | review | [ ] | Сводка для человека и [вы] проверка на целевом ПК |
+
+## Пункты
+
+### 1. [ ] impl — Ветка плана, `.gitignore` и `.gitattributes`
+
+**Предусловия:** — ; документы этапа (`docs/stages.md`, `docs/stages/A0-setup/`) закоммичены человеком в `main` (plan.md «Вопросы к человеку»)
+**Контекст:** plan.md «Объём», «Допущения» (`.gitattributes`), «Риски» (окончания строк); epic.md «Сквозные решения» (тестовые аудио); docs/code-quality.md «Git», «Что не коммитится»; docs/privacy.md (что в `.gitignore`); docs/backend.md «Windows»; docs/agent-workflow.md §1 (`.tmp/`)
+**Файлы:** `.gitignore`, `.gitattributes`
+**Шаги:**
+1. Убедиться, что `git status` в `main` чистый. Если документы этапа не закоммичены — `[!]` и вопрос человеку, ничего не коммитить в `main`.
+2. Создать от `main` ветку `a0-01/server-skeleton`.
+3. Создать `.gitattributes`: `* text=auto`, `*.ps1 eol=crlf`, `*.sh eol=lf`, `binary` для `*.webm`, `*.mp4`, `*.wav`.
+4. Создать `.gitignore` с группами и короткими комментариями: секреты (`.env`, но не `.env.example`); данные (`data/`); eval (`eval/reports/`, `eval/audio/` целиком); временные (`.tmp/`); Python (`.venv/`, `__pycache__/`, `*.pyc`, `.mypy_cache/`, `.ruff_cache/`, `.pytest_cache/`); клиент (`node_modules/`, `dist/`); IDE (`.idea/`, `.vscode/`).
+5. Коммит `chore: add gitignore and gitattributes` с `A0-01 #1` в теле. Единая проверка ещё не существует (появится в пункте 5) — отметить это в отчёте.
+
+**Готово, когда:** `git check-ignore -v .env server/.env data/x eval/audio/a.webm eval/audio/src/a.wav eval/reports/r.json .tmp/x server/.venv/x .idea/x` выводит правило для каждого пути, а `git check-ignore server/.env.example` ничего не выводит (код 1).
+**Заметки:** —
+
+### 2. [ ] impl — uv-проект, ruff, mypy, pytest и настройки
+
+**Предусловия:** пункт 1
+**Контекст:** plan.md «Объём», «Допущения» (версия Python, лимиты, адрес и порт, pytest-asyncio, маркеры); epic.md «Сквозные решения» (корень проекта, зависимости, настройки, тестовые аудио); §4, §11 ТЗ; docs/backend.md «Настройки»; docs/code-quality.md «Python»; docs/dependencies.md «Утверждённый стек»; docs/testing.md «Правила для серверных тестов»
+**Файлы:** `server/pyproject.toml`, `server/uv.lock`, `server/app/__init__.py`, `server/app/settings.py`, `server/.env.example`, `server/tests/__init__.py` (если нужен для mypy), `server/tests/unit/test_settings.py`
+**Шаги:**
+1. Проверить наличие `uv` и Python 3.12 (`uv --version`, `uv python find 3.12`). Если чего-то нет — `[!]` и команда установки для человека; не устанавливать самому.
+2. Создать uv-проект в `server/` (не приложение-пакет для публикации), `requires-python = ">=3.12,<3.13"`. Окружение — `server/.venv`. Флаги `uv init` / `uv add` сверять с `uv help`, а не по памяти.
+3. Добавить зависимости `fastapi`, `uvicorn[standard]`, `pydantic`, `pydantic-settings`; для разработки — `pytest`, `pytest-asyncio`, `httpx`, `ruff`, `mypy`. Других пакетов не добавлять.
+4. В `pyproject.toml`: ruff (`target-version = "py312"`, `line-length = 100`, `select = ["E","W","F","I","B","UP","SIM","RUF","ASYNC","DTZ","PTH"]`); mypy (`strict = true`, `plugins = ["pydantic.mypy"]`, проверяются `app` и `tests`); pytest (`testpaths = ["tests"]`, `asyncio_mode = "auto"`, маркеры `gpu` и `audio` с описанием, `addopts = "--strict-markers -m 'not gpu and not audio'"`).
+5. `app/settings.py`: класс на pydantic-settings, чтение `server/.env` с явной кодировкой `utf-8`; поля с типами, значениями по умолчанию и описаниями: `API_HOST` = `127.0.0.1`, `API_PORT` = `8000`, `MAX_AUDIO_DURATION_SECONDS` = 120, `MAX_AUDIO_SIZE_BYTES` = 10 × 1024 × 1024, `MAX_TEXT_LENGTH` = 6000. Лимиты — положительные числа (ограничение в схеме). Функция получения настроек для внедрения через зависимости.
+6. `server/.env.example`: каждая настройка с комментарием и значением по умолчанию.
+7. Тесты `tests/unit/test_settings.py`: значения по умолчанию совпадают с §11 ТЗ и operations.md; переменная окружения переопределяет значение (через `monkeypatch`, без чтения реального `.env`); неположительный лимит — ошибка валидации; каждое поле класса есть в `.env.example` (разбор файла относительно расположения теста через `pathlib`).
+8. Проверить маркеры: временный тест с `@pytest.mark.gpu` не запускается в `uv run pytest` и выбирается `uv run pytest -m gpu`; тест с неизвестным маркером даёт ошибку. Временный файл удалить до коммита.
+9. Коммит `chore(server): bootstrap uv project with settings and tooling` с `A0-01 #2`; в индексе есть `uv.lock`, нет `.venv/` и кешей.
+
+**Готово, когда:** в `server/` последовательно проходят `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest` (каждая — код 0).
+**Заметки:** —
+
+### 3. [ ] impl — `app/runtime.py` и `tests/conftest.py`
+
+**Предусловия:** пункт 2
+**Контекст:** plan.md «Объём», «Риски» (политика цикла событий); epic.md «Сквозные решения» (Windows), «Риски»; §12 ТЗ «Особенности Windows»; docs/backend.md «Windows»
+**Файлы:** `server/app/runtime.py`, `server/tests/conftest.py`, `server/tests/unit/test_runtime.py`
+**Шаги:**
+1. `app/runtime.py`: функция настройки окружения процесса, которая в Windows (`sys.platform == "win32"`) устанавливает `asyncio.WindowsSelectorEventLoopPolicy`, а в остальных ОС ничего не меняет. Повторный вызов безопасен. Комментарий со ссылкой на §12 ТЗ (асинхронный psycopg несовместим с `ProactorEventLoop`). Это единственное место в коде, где задаётся политика.
+2. `tests/conftest.py` вызывает эту функцию до создания цикла событий тестами. Способ согласования с pytest-asyncio (политика цикла фикстур) сверить с документацией установленной версии в `server/.venv`, а не по памяти.
+3. Тесты `tests/unit/test_runtime.py`: в асинхронном тесте под Windows текущий цикл — `asyncio.SelectorEventLoop`; повторный вызов не ломает политику. Проверка зависимости от ОС — через условие внутри теста или `skipif` с причиной в тексте маркера (docs/testing.md «Запрещено»).
+4. Коммит `feat(server): set selector event loop policy on windows` с `A0-01 #3`.
+
+**Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, и в выводе `uv run pytest -v` тест типа цикла событий выполнен (а не пропущен) в Windows.
+**Заметки:** —
+
+### 4. [ ] impl — Приложение, `GET /v1/health` и точка входа `python -m app`
+
+**Предусловия:** пункт 3
+**Контекст:** plan.md «Объём», «Допущения» (расположение маршрута), «Вопросы к человеку» (тело ответа), «Журнал решений» (строка журнала с типом цикла), «Риски»; ADR 0004 (префикс `/v1`); docs/operations.md «Компоненты», «Наблюдаемость»; docs/backend.md «Слои», «Журналы», «Windows»; docs/testing.md «Правила для серверных тестов»
+**Файлы:** `server/app/main.py`, `server/app/__main__.py`, `server/app/api/__init__.py`, `server/app/api/health.py`, `server/tests/integration/test_health.py`
+**Шаги:**
+1. `app/api/health.py`: роутер с `GET /health`, модель ответа Pydantic с полем `status` (`"ok"`), ответ `200` `{"status": "ok"}`; `operation_id` и `summary` заданы (docs/api-contract.md «Маршруты»). Никаких версий и сведений об окружении.
+2. `app/main.py`: фабрика приложения FastAPI, подключающая роутеры с префиксом `/v1`; настройки получает через функцию из `app/settings.py`, не читает `os.environ`.
+3. `app/__main__.py`: вызывает `app/runtime.py`, затем запускает Uvicorn одним процессом (без `reload` и `workers`) на `API_HOST:API_PORT` из настроек. По исходникам Uvicorn в `server/.venv` определить, как он создаёт цикл событий в Windows, и выбрать способ запуска, при котором используется `SelectorEventLoop` (например, создать цикл самим под установленной политикой); выбор и причину записать в «Заметки».
+4. При старте приложения писать через `logging` (уровень INFO) одну строку с именем класса текущего цикла событий — и ничего больше (plan.md «Журнал решений»). `print` не использовать.
+5. Тест `tests/integration/test_health.py`: через `httpx.AsyncClient` с `ASGITransport` `GET /v1/health` → `200` и тело ровно `{"status": "ok"}`; `GET /health` без префикса → `404`.
+6. Ручной запуск: `uv run python -m app`, затем `Invoke-RestMethod http://127.0.0.1:8000/v1/health` → `status = ok`; в журнале старта — строка с `SelectorEventLoop` (в Windows). Остановить только запущенный процесс.
+7. Коммит `feat(api): add app factory, health endpoint and entrypoint` с `A0-01 #4`.
+
+**Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, а ручной запуск из шага 6 даёт `status = ok` и строку журнала с `SelectorEventLoop`.
+**Заметки:** —
+
+### 5. [ ] impl — Единая проверка `scripts/check.ps1` и `scripts/check.sh`
+
+**Предусловия:** пункт 4
+**Контекст:** plan.md «Объём», «Допущения» (скрипты проверки), «Риски» (расхождение скриптов); docs/code-quality.md «Единая проверка»; docs/agent-workflow.md §1, §11; AGENTS.md «Команды»
+**Файлы:** `scripts/check.ps1`, `scripts/check.sh`, при необходимости `AGENTS.md`, `docs/code-quality.md`
+**Шаги:**
+1. `scripts/check.ps1`: описание в начале, `Set-StrictMode -Version Latest`, `$ErrorActionPreference = "Stop"`; путь к `server/` от `$PSScriptRoot`; шаги `uv sync --locked` → `uv run ruff check` → `uv run ruff format --check` → `uv run mypy` → `uv run pytest`; после каждой внешней команды проверка `$LASTEXITCODE` и выход с ненулевым кодом; перед шагом — понятная строка с его названием. Файлы не меняются.
+2. `scripts/check.sh`: те же шаги в том же порядке, `set -euo pipefail`, путь от расположения скрипта; файл с LF и признаком исполняемого файла в git (`git update-index --chmod=+x`).
+3. Шаги, которые добавят планы 02, 04, 05 (PostgreSQL, актуальность `docs/openapi.yaml` и JSON-схем), сейчас **не добавлять** и не имитировать.
+4. Проверить оба скрипта: успешный прогон; затем временная ошибка ruff в новом файле внутри `server/tests/` — оба скрипта останавливаются на шаге ruff с ненулевым кодом; временный файл удалить.
+5. Сверить раздел «Команды» `AGENTS.md` и `docs/code-quality.md` с фактическими командами; править только при расхождении.
+6. Коммит `chore: add unified check scripts` с `A0-01 #5`.
+
+**Готово, когда:** из корня проекта `./scripts/check.ps1` (PowerShell) и `./scripts/check.sh` (Git Bash или Linux) завершаются с кодом 0.
+**Заметки:** —
+
+### 6. [ ] check — Контрольная точка: критерии готовности плана и цикл событий под Uvicorn
+
+**Предусловия:** пункты 1–5
+**Контекст:** plan.md «Критерии готовности», «Риски»; docs/stages.md «Цикл этапа» (п. 7)
+**Файлы:** `docs/stages/A0-setup/01-server-skeleton/plan.md` (отметки критериев), при найденных проблемах — исправления в файлах плана
+**Шаги:**
+1. Чистый клон ветки в `.tmp/` (`git clone` локального репозитория): `cd server; uv sync`, затем `./scripts/check.ps1` и `./scripts/check.sh` из клона. Каталог `.tmp/` после проверки удалить (его создал агент).
+2. Пройти каждый критерий готовности plan.md и записать команду и результат: `uv sync --locked` не меняет `uv.lock`; поведение маркеров; `/v1/health`; цикл событий под Uvicorn в Windows (строка журнала старта); `git status` после проверки чистый; `git check-ignore` для путей из пункта 1; `git ls-files --eol scripts/` — CRLF для `.ps1`, LF для `.sh`.
+3. Проверить, что `os.environ` не читается вне `app/settings.py` (поиск по `server/app/`), и что в коде нет `print`.
+4. Отметить выполненные критерии в plan.md. Невыполненный критерий — не исправлять «заодно»: описать в «Заметках» и предложить пункт `6a`.
+5. Коммит `docs: mark A0-01 readiness criteria` с `A0-01 #6`, если менялись документы.
+
+**Готово, когда:** все критерии готовности в plan.md отмечены `[x]` с командами проверки в «Заметках», кроме проверки на целевом ПК человеком (пункт 7).
+**Заметки:** —
+
+### 7. [ ] review — Сводка для человека и [вы] проверка на целевом ПК
+
+**Предусловия:** пункт 6
+**Контекст:** plan.md целиком; epic.md «Риски» (проверка на целевом ПК в планах 01–02); docs/stages.md «Цикл этапа» (п. 7); docs/agent-workflow.md §9
+**Файлы:** `docs/stages/A0-setup/01-server-skeleton/plan.md` («Итоги», статус), `docs/stages/A0-setup/epic.md` (строка 01 декомпозиции)
+**Шаги:**
+1. Подготовить сводку: список коммитов ветки, что сделано по каждому пункту, отклонения от плана, решения, принятые самостоятельно (способ запуска Uvicorn и др.), что перенесено в планы 02, 04, 05.
+2. Дать человеку команды PowerShell для проверки на целевом ПК: `git switch a0-01/server-skeleton`, `cd server; uv sync`, `cd ..; ./scripts/check.ps1`, `cd server; uv run python -m app` и `Invoke-RestMethod http://127.0.0.1:8000/v1/health`, что искать в журнале старта (`SelectorEventLoop`).
+3. **[вы]** Человек выполняет команды и сообщает результат. Агент результат не имитирует.
+4. После подтверждения: заполнить «Итоги» plan.md, поставить плану `done`, обновить строку 01 в декомпозиции epic; коммит `docs: close A0-01` с `A0-01 #7`. Слияние в `main` и `push` — только по указанию человека.
+
+**Готово, когда:** человек подтвердил, что `./scripts/check.ps1` прошёл и `/v1/health` ответил на целевом ПК; plan.md — `done` с заполненными «Итогами», строка 01 в epic — `done`.
+**Заметки:** —
