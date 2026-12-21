@@ -10,7 +10,7 @@
 | 2 | impl | [x] | uv-проект, ruff, mypy, pytest и настройки |
 | 3 | impl | [x] | `app/runtime.py` и `tests/conftest.py` |
 | 4 | impl | [x] | Приложение, `GET /v1/health` и точка входа `python -m app` |
-| 5 | impl | [ ] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
+| 5 | impl | [x] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
 | 6 | check | [ ] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
 | 7 | review | [ ] | Сводка для человека и [вы] проверка на целевом ПК |
 
@@ -81,7 +81,7 @@
 **Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, а ручной запуск из шага 6 даёт `status = ok` и строку журнала с `SelectorEventLoop`.
 **Заметки:** **Запуск Uvicorn.** В Uvicorn 0.58 (`server/.venv`) `Server.run()` вызывает `asyncio.run(..., loop_factory=config.get_loop_factory())`; при `loop="auto"` (без uvloop в Windows) фабрика — `uvicorn.loops.asyncio:asyncio_loop_factory`, которая в Windows без подпроцесса явно возвращает `ProactorEventLoop` и политику игнорирует (контроль: `Config(loop="auto").get_loop_factory()` → `ProactorEventLoop`). Выбран `loop="none"`: фабрика `None`, и `asyncio.Runner` создаёт цикл через `events.new_event_loop()`, то есть через политику из `configure_runtime()`. Политика по-прежнему задаётся только в `app/runtime.py`; альтернатива `loop="asyncio:SelectorEventLoop"` выбирала бы класс цикла в обход политики, вторым местом. Побочный эффект: в Linux uvloop тоже не используется (стандартный цикл asyncio). **Журнал.** Строка о цикле пишется в `lifespan` приложения логгером `app.main`; стандартная конфигурация журналов Uvicorn настраивает только свои логгеры, поэтому `__main__.py` передаёт её копию с логгером `app` (INFO, тот же обработчик stderr). В Windows имя класса — `_WindowsSelectorEventLoop` (так `asyncio.SelectorEventLoop` называется в Windows). **Настройки.** Фабрике `create_app()` настройки пока не нужны, она их не получает; `API_HOST`/`API_PORT` берёт `__main__.py` через `get_settings()`. `operation_id` — `get_health` (snake_case: соглашения об именах в docs/api-contract.md нет, уточнит план 04). Добавлен `tests/integration/__init__.py` (как `tests/unit/__init__.py` в пункте 2). Проверено: ruff, format, mypy — код 0; `uv run pytest -v` — 13 passed. Ручной запуск в Windows: `Invoke-RestMethod` → `status : ok`; журнал старта — `INFO:     Event loop: _WindowsSelectorEventLoop`, в журнале доступа `"GET /v1/health HTTP/1.1" 200 OK`; процесс остановлен.
 
-### 5. [ ] impl — Единая проверка `scripts/check.ps1` и `scripts/check.sh`
+### 5. [x] impl — Единая проверка `scripts/check.ps1` и `scripts/check.sh`
 
 **Предусловия:** пункт 4
 **Контекст:** plan.md «Объём», «Допущения» (скрипты проверки), «Риски» (расхождение скриптов); docs/code-quality.md «Единая проверка»; docs/agent-workflow.md §1, §11; AGENTS.md «Команды»
@@ -95,7 +95,7 @@
 6. Коммит `chore: add unified check scripts` с `A0-01 #5`.
 
 **Готово, когда:** из корня проекта `./scripts/check.ps1` (PowerShell) и `./scripts/check.sh` (Git Bash или Linux) завершаются с кодом 0.
-**Заметки:** —
+**Заметки:** Оба скрипта перед каждым шагом печатают `==> [server] <шаг>`, при ошибке — `FAILED: [server] <шаг> (exit code N)` и выходят с кодом упавшей команды; в конце — `All checks passed.`. `check.ps1` выполняет шаги внутри `Push-Location`/`Pop-Location` (`finally`), поэтому текущий каталог вызывающей сессии не меняется. В `check.sh` путь — от `BASH_SOURCE[0]`, код возврата шага сохраняется явно, чтобы вывести строку `FAILED` до выхода (при `set -e` иначе скрипт завершился бы молча). Проверено в Windows (PowerShell 7 и Git Bash): оба — 13 passed, код 0. Временный `server/tests/test_tmp_ruff_error.py` с неиспользуемым импортом: оба скрипта остановились на `ruff check` с кодом 1 (F401), файл удалён. `git ls-files --eol scripts/`: `check.ps1` — `i/lf w/crlf attr/text eol=crlf`, `check.sh` — `i/lf w/lf attr/text eol=lf`, режим `100755`; рабочая копия `check.ps1` после создания была в LF и вручную приведена к CRLF (как при checkout). Раздел «Команды» `AGENTS.md` совпадает с фактическими командами — не менялся. `docs/code-quality.md` описывает целевой состав проверки (PostgreSQL, актуальность OpenAPI и JSON-схем) — эти шаги добавят планы 02, 04, 05 (шаг 3), поэтому документ не менялся.
 
 ### 6. [ ] check — Контрольная точка: критерии готовности плана и цикл событий под Uvicorn
 
