@@ -7,7 +7,7 @@
 | № | Тип | Статус | Пункт |
 |---|---|---|---|
 | 1 | impl | [x] | Ветка плана, `.gitignore` и `.gitattributes` |
-| 2 | impl | [ ] | uv-проект, ruff, mypy, pytest и настройки |
+| 2 | impl | [x] | uv-проект, ruff, mypy, pytest и настройки |
 | 3 | impl | [ ] | `app/runtime.py` и `tests/conftest.py` |
 | 4 | impl | [ ] | Приложение, `GET /v1/health` и точка входа `python -m app` |
 | 5 | impl | [ ] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
@@ -31,7 +31,7 @@
 **Готово, когда:** `git check-ignore -v .env server/.env data/x eval/audio/a.webm eval/audio/src/a.wav eval/reports/r.json .tmp/x server/.venv/x .idea/x` выводит правило для каждого пути, а `git check-ignore server/.env.example` ничего не выводит (код 1).
 **Заметки:** `data/` в `.gitignore` не привязан к корню (совпадает с `data/` на любом уровне, в том числе `server/data/`): расположение `DATA_DIR` пока не задано, так надёжнее для приватности. Единой проверки ещё нет (появится в пункте 5) — пункт проверен только командами из «Готово, когда».
 
-### 2. [ ] impl — uv-проект, ruff, mypy, pytest и настройки
+### 2. [x] impl — uv-проект, ruff, mypy, pytest и настройки
 
 **Предусловия:** пункт 1
 **Контекст:** plan.md «Объём», «Допущения» (версия Python, лимиты, адрес и порт, pytest-asyncio, маркеры); epic.md «Сквозные решения» (корень проекта, зависимости, настройки, тестовые аудио); §4, §11 ТЗ; docs/backend.md «Настройки»; docs/code-quality.md «Python»; docs/dependencies.md «Утверждённый стек»; docs/testing.md «Правила для серверных тестов»
@@ -48,7 +48,7 @@
 9. Коммит `chore(server): bootstrap uv project with settings and tooling` с `A0-01 #2`; в индексе есть `uv.lock`, нет `.venv/` и кешей.
 
 **Готово, когда:** в `server/` последовательно проходят `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest` (каждая — код 0).
-**Заметки:** —
+**Заметки:** Проект создан `uv init server --bare --app --no-package --vcs none --no-workspace` (только `pyproject.toml`, без `.python-version`: версию ограничивает `requires-python`), окружение — Python 3.12.15. В `[tool.pytest.ini_options]` дополнительно задано `asyncio_default_fixture_loop_scope = "function"` — иначе pytest-asyncio 1.5 выдаёт предупреждение об устаревании. Кроме `tests/__init__.py` добавлен `tests/unit/__init__.py`: пакеты тестов исключают конфликт одноимённых модулей в `unit/` и `integration/` для pytest и mypy. `API_PORT` ограничен диапазоном 1–65535. FastAPI 0.168 тянет транзитивную зависимость `opentelemetry-api` (только API, без SDK и экспортёров). Маркеры проверены временными файлами (удалены): `uv run pytest` — 9 passed, 2 deselected; `-m gpu` — 1 selected; неизвестный маркер — ошибка сбора, код 2.
 
 ### 3. [ ] impl — `app/runtime.py` и `tests/conftest.py`
 
@@ -62,7 +62,7 @@
 4. Коммит `feat(server): set selector event loop policy on windows` с `A0-01 #3`.
 
 **Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, и в выводе `uv run pytest -v` тест типа цикла событий выполнен (а не пропущен) в Windows.
-**Заметки:** —
+**Заметки:** Проект создан `uv init server --bare --app --no-package --vcs none --no-workspace` (только `pyproject.toml`, без `.python-version`: версию ограничивает `requires-python`), окружение — Python 3.12.15. В `[tool.pytest.ini_options]` дополнительно задано `asyncio_default_fixture_loop_scope = "function"` — иначе pytest-asyncio 1.5 выдаёт предупреждение об устаревании. Кроме `tests/__init__.py` добавлен `tests/unit/__init__.py`: пакеты тестов исключают конфликт одноимённых модулей в `unit/` и `integration/` для pytest и mypy. `API_PORT` ограничен диапазоном 1–65535. FastAPI 0.168 тянет транзитивную зависимость `opentelemetry-api` (только API, без SDK и экспортёров). Маркеры проверены временными файлами (удалены): `uv run pytest` — 9 passed, 2 deselected; `-m gpu` — 1 selected; неизвестный маркер — ошибка сбора, код 2.
 
 ### 4. [ ] impl — Приложение, `GET /v1/health` и точка входа `python -m app`
 
