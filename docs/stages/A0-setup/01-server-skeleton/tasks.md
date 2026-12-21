@@ -9,7 +9,7 @@
 | 1 | impl | [x] | Ветка плана, `.gitignore` и `.gitattributes` |
 | 2 | impl | [x] | uv-проект, ruff, mypy, pytest и настройки |
 | 3 | impl | [x] | `app/runtime.py` и `tests/conftest.py` |
-| 4 | impl | [ ] | Приложение, `GET /v1/health` и точка входа `python -m app` |
+| 4 | impl | [x] | Приложение, `GET /v1/health` и точка входа `python -m app` |
 | 5 | impl | [ ] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
 | 6 | check | [ ] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
 | 7 | review | [ ] | Сводка для человека и [вы] проверка на целевом ПК |
@@ -64,7 +64,7 @@
 **Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, и в выводе `uv run pytest -v` тест типа цикла событий выполнен (а не пропущен) в Windows.
 **Заметки:** Функция — `app.runtime.configure_runtime()`; при повторном вызове политика не заменяется, если она уже `WindowsSelectorEventLoopPolicy`. Согласование с pytest-asyncio 1.5 (по `pytest_asyncio/plugin.py` в `server/.venv`): стандартная фикстура `event_loop_policy` возвращает глобальную политику, а `Runner` без фабрики цикла создаёт цикл через неё. Поэтому `conftest.py` вызывает `configure_runtime()` в хуке `pytest_configure`; фикстура `event_loop_policy` не переопределяется (в 1.5 это устарело), хук `pytest_asyncio_loop_factories` не нужен. Тесты не зависят от ОС и выполняются везде без `skipif`: `asyncio.SelectorEventLoop` — класс цикла по умолчанию и в Linux. `uv run pytest -v` в Windows: 11 passed, `test_test_event_loop_is_selector_loop` PASSED. Контроль: с `--noconftest` этот тест падает (`ProactorEventLoop`). Раньше в «Заметках» этого пункта по ошибке стояла копия заметок пункта 2; она заменена.
 
-### 4. [ ] impl — Приложение, `GET /v1/health` и точка входа `python -m app`
+### 4. [x] impl — Приложение, `GET /v1/health` и точка входа `python -m app`
 
 **Предусловия:** пункт 3
 **Контекст:** plan.md «Объём», «Допущения» (расположение маршрута), «Вопросы к человеку» (тело ответа), «Журнал решений» (строка журнала с типом цикла), «Риски»; ADR 0004 (префикс `/v1`); docs/operations.md «Компоненты», «Наблюдаемость»; docs/backend.md «Слои», «Журналы», «Windows»; docs/testing.md «Правила для серверных тестов»
@@ -79,7 +79,7 @@
 7. Коммит `feat(api): add app factory, health endpoint and entrypoint` с `A0-01 #4`.
 
 **Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, а ручной запуск из шага 6 даёт `status = ok` и строку журнала с `SelectorEventLoop`.
-**Заметки:** —
+**Заметки:** **Запуск Uvicorn.** В Uvicorn 0.58 (`server/.venv`) `Server.run()` вызывает `asyncio.run(..., loop_factory=config.get_loop_factory())`; при `loop="auto"` (без uvloop в Windows) фабрика — `uvicorn.loops.asyncio:asyncio_loop_factory`, которая в Windows без подпроцесса явно возвращает `ProactorEventLoop` и политику игнорирует (контроль: `Config(loop="auto").get_loop_factory()` → `ProactorEventLoop`). Выбран `loop="none"`: фабрика `None`, и `asyncio.Runner` создаёт цикл через `events.new_event_loop()`, то есть через политику из `configure_runtime()`. Политика по-прежнему задаётся только в `app/runtime.py`; альтернатива `loop="asyncio:SelectorEventLoop"` выбирала бы класс цикла в обход политики, вторым местом. Побочный эффект: в Linux uvloop тоже не используется (стандартный цикл asyncio). **Журнал.** Строка о цикле пишется в `lifespan` приложения логгером `app.main`; стандартная конфигурация журналов Uvicorn настраивает только свои логгеры, поэтому `__main__.py` передаёт её копию с логгером `app` (INFO, тот же обработчик stderr). В Windows имя класса — `_WindowsSelectorEventLoop` (так `asyncio.SelectorEventLoop` называется в Windows). **Настройки.** Фабрике `create_app()` настройки пока не нужны, она их не получает; `API_HOST`/`API_PORT` берёт `__main__.py` через `get_settings()`. `operation_id` — `get_health` (snake_case: соглашения об именах в docs/api-contract.md нет, уточнит план 04). Добавлен `tests/integration/__init__.py` (как `tests/unit/__init__.py` в пункте 2). Проверено: ruff, format, mypy — код 0; `uv run pytest -v` — 13 passed. Ручной запуск в Windows: `Invoke-RestMethod` → `status : ok`; журнал старта — `INFO:     Event loop: _WindowsSelectorEventLoop`, в журнале доступа `"GET /v1/health HTTP/1.1" 200 OK`; процесс остановлен.
 
 ### 5. [ ] impl — Единая проверка `scripts/check.ps1` и `scripts/check.sh`
 
