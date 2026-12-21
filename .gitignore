@@ -1,0 +1,28 @@
+# Secrets: real settings stay local; .env.example is committed (docs/security.md).
+.env
+
+# User data: recordings and other files of the running app (docs/privacy.md).
+data/
+
+# Eval: reports and test audio recorded by the human, never committed (epic A0).
+eval/reports/
+eval/audio/
+
+# Agent temporary files (docs/agent-workflow.md §1).
+.tmp/
+
+# Python: virtual environment, bytecode, tool caches.
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Client: dependencies and builds.
+node_modules/
+dist/
+
+# IDE settings.
+.idea/
+.vscode/

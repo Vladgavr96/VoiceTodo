@@ -1,0 +1,11 @@
+# Normalize text files to LF in the repository; checkout uses the platform default.
+* text=auto
+
+# Scripts keep the line endings their shells expect (docs/backend.md "Windows").
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+
+# Test audio is binary; never diff or convert it.
+*.webm binary
+*.mp4  binary
+*.wav  binary

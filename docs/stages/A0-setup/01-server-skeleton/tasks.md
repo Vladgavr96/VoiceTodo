@@ -6,7 +6,7 @@
 
 | № | Тип | Статус | Пункт |
 |---|---|---|---|
-| 1 | impl | [ ] | Ветка плана, `.gitignore` и `.gitattributes` |
+| 1 | impl | [x] | Ветка плана, `.gitignore` и `.gitattributes` |
 | 2 | impl | [ ] | uv-проект, ruff, mypy, pytest и настройки |
 | 3 | impl | [ ] | `app/runtime.py` и `tests/conftest.py` |
 | 4 | impl | [ ] | Приложение, `GET /v1/health` и точка входа `python -m app` |
@@ -16,7 +16,7 @@
 
 ## Пункты
 
-### 1. [ ] impl — Ветка плана, `.gitignore` и `.gitattributes`
+### 1. [x] impl — Ветка плана, `.gitignore` и `.gitattributes`
 
 **Предусловия:** — ; документы этапа (`docs/stages.md`, `docs/stages/A0-setup/`) закоммичены человеком в `main` (plan.md «Вопросы к человеку»)
 **Контекст:** plan.md «Объём», «Допущения» (`.gitattributes`), «Риски» (окончания строк); epic.md «Сквозные решения» (тестовые аудио); docs/code-quality.md «Git», «Что не коммитится»; docs/privacy.md (что в `.gitignore`); docs/backend.md «Windows»; docs/agent-workflow.md §1 (`.tmp/`)
@@ -29,7 +29,7 @@
 5. Коммит `chore: add gitignore and gitattributes` с `A0-01 #1` в теле. Единая проверка ещё не существует (появится в пункте 5) — отметить это в отчёте.
 
 **Готово, когда:** `git check-ignore -v .env server/.env data/x eval/audio/a.webm eval/audio/src/a.wav eval/reports/r.json .tmp/x server/.venv/x .idea/x` выводит правило для каждого пути, а `git check-ignore server/.env.example` ничего не выводит (код 1).
-**Заметки:** —
+**Заметки:** `data/` в `.gitignore` не привязан к корню (совпадает с `data/` на любом уровне, в том числе `server/data/`): расположение `DATA_DIR` пока не задано, так надёжнее для приватности. Единой проверки ещё нет (появится в пункте 5) — пункт проверен только командами из «Готово, когда».
 
 ### 2. [ ] impl — uv-проект, ruff, mypy, pytest и настройки
 
