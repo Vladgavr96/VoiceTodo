@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | impl | [x] | Ветка плана, `.gitignore` и `.gitattributes` |
 | 2 | impl | [x] | uv-проект, ruff, mypy, pytest и настройки |
-| 3 | impl | [ ] | `app/runtime.py` и `tests/conftest.py` |
+| 3 | impl | [x] | `app/runtime.py` и `tests/conftest.py` |
 | 4 | impl | [ ] | Приложение, `GET /v1/health` и точка входа `python -m app` |
 | 5 | impl | [ ] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
 | 6 | check | [ ] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
@@ -50,7 +50,7 @@
 **Готово, когда:** в `server/` последовательно проходят `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest` (каждая — код 0).
 **Заметки:** Проект создан `uv init server --bare --app --no-package --vcs none --no-workspace` (только `pyproject.toml`, без `.python-version`: версию ограничивает `requires-python`), окружение — Python 3.12.15. В `[tool.pytest.ini_options]` дополнительно задано `asyncio_default_fixture_loop_scope = "function"` — иначе pytest-asyncio 1.5 выдаёт предупреждение об устаревании. Кроме `tests/__init__.py` добавлен `tests/unit/__init__.py`: пакеты тестов исключают конфликт одноимённых модулей в `unit/` и `integration/` для pytest и mypy. `API_PORT` ограничен диапазоном 1–65535. FastAPI 0.168 тянет транзитивную зависимость `opentelemetry-api` (только API, без SDK и экспортёров). Маркеры проверены временными файлами (удалены): `uv run pytest` — 9 passed, 2 deselected; `-m gpu` — 1 selected; неизвестный маркер — ошибка сбора, код 2.
 
-### 3. [ ] impl — `app/runtime.py` и `tests/conftest.py`
+### 3. [x] impl — `app/runtime.py` и `tests/conftest.py`
 
 **Предусловия:** пункт 2
 **Контекст:** plan.md «Объём», «Риски» (политика цикла событий); epic.md «Сквозные решения» (Windows), «Риски»; §12 ТЗ «Особенности Windows»; docs/backend.md «Windows»
@@ -62,7 +62,7 @@
 4. Коммит `feat(server): set selector event loop policy on windows` с `A0-01 #3`.
 
 **Готово, когда:** в `server/` проходят `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`, и в выводе `uv run pytest -v` тест типа цикла событий выполнен (а не пропущен) в Windows.
-**Заметки:** Проект создан `uv init server --bare --app --no-package --vcs none --no-workspace` (только `pyproject.toml`, без `.python-version`: версию ограничивает `requires-python`), окружение — Python 3.12.15. В `[tool.pytest.ini_options]` дополнительно задано `asyncio_default_fixture_loop_scope = "function"` — иначе pytest-asyncio 1.5 выдаёт предупреждение об устаревании. Кроме `tests/__init__.py` добавлен `tests/unit/__init__.py`: пакеты тестов исключают конфликт одноимённых модулей в `unit/` и `integration/` для pytest и mypy. `API_PORT` ограничен диапазоном 1–65535. FastAPI 0.168 тянет транзитивную зависимость `opentelemetry-api` (только API, без SDK и экспортёров). Маркеры проверены временными файлами (удалены): `uv run pytest` — 9 passed, 2 deselected; `-m gpu` — 1 selected; неизвестный маркер — ошибка сбора, код 2.
+**Заметки:** Функция — `app.runtime.configure_runtime()`; при повторном вызове политика не заменяется, если она уже `WindowsSelectorEventLoopPolicy`. Согласование с pytest-asyncio 1.5 (по `pytest_asyncio/plugin.py` в `server/.venv`): стандартная фикстура `event_loop_policy` возвращает глобальную политику, а `Runner` без фабрики цикла создаёт цикл через неё. Поэтому `conftest.py` вызывает `configure_runtime()` в хуке `pytest_configure`; фикстура `event_loop_policy` не переопределяется (в 1.5 это устарело), хук `pytest_asyncio_loop_factories` не нужен. Тесты не зависят от ОС и выполняются везде без `skipif`: `asyncio.SelectorEventLoop` — класс цикла по умолчанию и в Linux. `uv run pytest -v` в Windows: 11 passed, `test_test_event_loop_is_selector_loop` PASSED. Контроль: с `--noconftest` этот тест падает (`ProactorEventLoop`). Раньше в «Заметках» этого пункта по ошибке стояла копия заметок пункта 2; она заменена.
 
 ### 4. [ ] impl — Приложение, `GET /v1/health` и точка входа `python -m app`
 
