@@ -54,7 +54,7 @@
 
 | № | План | Статус | Зависит от | Что даёт |
 |---|---|---|---|---|
-| 01 | [Каркас сервера и единая проверка](01-server-skeleton/plan.md) | in-progress | — | `server/` на uv, настройки, `runtime.py`, `/v1/health`, ruff/mypy/pytest, `scripts/check.*`, `.gitignore`, `.gitattributes` |
+| 01 | [Каркас сервера и единая проверка](01-server-skeleton/plan.md) | done | — | `server/` на uv, настройки, `runtime.py`, `/v1/health`, ruff/mypy/pytest, `scripts/check.*`, `.gitignore`, `.gitattributes` |
 | 02 | PostgreSQL, Alembic и тестовая база | не начат | 01 | `docker-compose.yml`, асинхронный движок SQLAlchemy, конфигурация Alembic, фикстуры тестовой базы и транзакций, `Clock` |
 | 03 | Схема БД | не начат | 02 | Первая миграция и модели SQLAlchemy основных таблиц, составные ключи, тест удаления пользователя |
 | 04 | Черновик контракта API | не начат | 01 | Pydantic-модели, маршруты-заглушки `501 not_implemented`, `errors.py`, обработчик Problem Details, `docs/openapi.yaml`, тесты снимка и шаблонов |
