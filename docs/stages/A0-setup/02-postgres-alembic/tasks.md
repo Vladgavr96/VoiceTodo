@@ -11,7 +11,7 @@
 | 3 | impl | [x] | `Clock`: системный и управляемый источник времени |
 | 4 | impl | [x] | `app/db/` и конфигурация Alembic |
 | 5 | impl | [x] | Фикстуры тестовой базы и тесты с базой |
-| 6 | check | [ ] | Контрольная точка: критерии готовности плана |
+| 6 | check | [x] | Контрольная точка: критерии готовности плана |
 | 7 | review | [ ] | Сводка для человека и [вы] проверка на целевом ПК |
 
 ## Пункты
@@ -96,7 +96,7 @@
 **Готово, когда:** `./scripts/check.ps1` дважды подряд завершается с кодом 0, интеграционные тесты с базой выполнены, а не пропущены.
 **Заметки:** Фикстуры: `db_session` — сессия с откатом, `db_engine` — движок для дополнительных соединений (их коммиты не откатываются). Без `TEST_DATABASE_URL` на `*_test` или без сервера тесты с базой завершаются ошибкой подготовки (`ERROR`, код 1), модульные проходят. Сверх шагов: отклоняется параметр `dbname` в адресе — он подменил бы проверенное имя базы; `DROP DATABASE … WITH (FORCE)` закрывает оставшиеся соединения с тестовой базой; отказ до подключения и подсказка без пароля покрыты модульными тестами с подменой `psycopg.connect`.
 
-### 6. [ ] check — Контрольная точка: критерии готовности плана
+### 6. [x] check — Контрольная точка: критерии готовности плана
 
 **Предусловия:** пункты 1–5
 **Контекст:** plan.md «Критерии готовности», «Риски»; docs/stages.md «Цикл этапа» (п. 7); docs/code-quality.md «Единая проверка»
@@ -110,7 +110,18 @@
 6. Коммит `docs: mark A0-02 readiness criteria` с `A0-02 #6`.
 
 **Готово, когда:** все критерии готовности в plan.md, кроме критерия [вы], отмечены `[x]`, команды и результаты записаны в «Заметках».
-**Заметки:** —
+**Заметки:** Все критерии, кроме [вы], выполнены, пункт `6a` не нужен. Проверено 2026-12-23 в Windows (PowerShell 7 и Git Bash) на чистом клоне коммита `66bb76a` в `.tmp/a0-02-clean`, без `server/.env`; в Linux не запускалось. По критериям plan.md:
+1. **Compose:** `docker compose up -d --wait db` — код 0 (контейнер уже работал и не пересоздавался); `docker compose port db 5432` — `127.0.0.1:5432`; `SHOW server_version` — 18.7.
+2. **Чистый клон:** `uv sync` — код 0; `./scripts/check.ps1` и `./scripts/check.sh` — по 44 passed, код 0; `git status --short` после них пуст.
+3. **Alembic** на базе `voicetodo`: `uv run alembic upgrade head`, `current`, `downgrade base`, `current`, `upgrade head` — код 0 у каждой команды; в базе только таблица `alembic_version`.
+4. **Пересоздание тестовой базы:** `uv run pytest -v` дважды подряд — по 44 passed; `oid` базы `voicetodo_test` менялся при каждом прогоне (16494 → 16508 → 16522); `test_migrations_are_applied` — PASSED.
+5. **Откат:** `test_committed_changes_are_rolled_back_after_session` — PASSED.
+6. **Имя без `_test`:** при `TEST_DATABASE_URL` с базой `voicetodo` и неиспользуемым портом `uv run pytest tests/integration/test_database.py` — 5 errors, код 1, сообщение `its name must end with '_test'`, а не ошибка подключения; `test_non_test_database_is_rejected_before_connecting` — PASSED.
+7. **Недоступная база** (адрес с неиспользуемым портом, контейнер не останавливался): `uv run pytest` — 39 passed, 5 errors за 3,5 с, пропущенных нет; `uv run pytest tests/unit` — 37 passed, код 0; в сообщении хост, порт, имя базы и `docker compose up -d db`; поиск пароля в выводе — 0 совпадений.
+8. **Асинхронный запрос, UTC:** `test_session_uses_test_database`, `test_session_time_zone_is_utc`, `test_timestamptz_keeps_moment_and_time_zone` — PASSED в Windows.
+9. **`Clock`:** 7 тестов `test_clock.py` — PASSED.
+
+Поиск (шаг 3): `os.environ` и `getenv` в `app/`, `migrations/`, `tests/`, `scripts/` не встречаются — окружение читает только `Settings`; `datetime.now` в `app/` — только `app/clock.py`; политика цикла событий задаётся только в `app/runtime.py`; в `migrations/` и `alembic.ini` адреса базы нет. Шаг 4: команды в `AGENTS.md` и `docs/code-quality.md` совпадают с фактическими, документы не менялись; проверки OpenAPI и JSON-схем из таблицы `code-quality.md` добавят планы 04 и 05. Каталог клона удалён.
 
 ### 7. [ ] review — Сводка для человека и [вы] проверка на целевом ПК
 
