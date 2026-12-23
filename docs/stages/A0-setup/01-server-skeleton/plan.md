@@ -53,14 +53,14 @@
 
 ## Критерии готовности
 
-- [ ] На чистом клоне `cd server; uv sync` создаёт `server/.venv`; `uv sync --locked` не меняет `uv.lock`.
-- [ ] `./scripts/check.ps1` в Windows и `./scripts/check.sh` в Linux / Git Bash проходят; при внесённой ошибке ruff, mypy или pytest оба скрипта останавливаются с ненулевым кодом.
-- [ ] `uv run pytest` не запускает тесты с маркерами `gpu` и `audio`; `uv run pytest -m gpu` выбирает только их; неизвестный маркер — ошибка.
-- [ ] `uv run python -m app` запускает сервер на `127.0.0.1:8000`, `GET /v1/health` отвечает `200` (тест через HTTPX и ручной запуск).
-- [ ] В Windows внутри запущенного сервера и в тестах цикл событий — `SelectorEventLoop` (тест для pytest; для Uvicorn — проверка из пункта tasks).
-- [ ] Настройки читаются только в `app/settings.py`; значения лимитов по умолчанию — 120 с, 10 МБ, 6000 символов (тест); каждая настройка есть в `server/.env.example`.
-- [ ] `git status` после `uv sync` и прогона проверки не показывает `.venv`, кешей ruff/mypy/pytest; `git check-ignore` подтверждает игнорирование `.env`, `data/`, `eval/audio/`, `eval/reports/`, `.tmp/`.
-- [ ] `git ls-files --eol` показывает CRLF для `*.ps1` и LF для `*.sh`.
+- [x] На чистом клоне `cd server; uv sync` создаёт `server/.venv`; `uv sync --locked` не меняет `uv.lock`.
+- [x] `./scripts/check.ps1` в Windows и `./scripts/check.sh` в Linux / Git Bash проходят; при внесённой ошибке ruff, mypy или pytest оба скрипта останавливаются с ненулевым кодом.
+- [x] `uv run pytest` не запускает тесты с маркерами `gpu` и `audio`; `uv run pytest -m gpu` выбирает только их; неизвестный маркер — ошибка.
+- [x] `uv run python -m app` запускает сервер на `127.0.0.1:8000`, `GET /v1/health` отвечает `200` (тест через HTTPX и ручной запуск).
+- [x] В Windows внутри запущенного сервера и в тестах цикл событий — `SelectorEventLoop` (тест для pytest; для Uvicorn — проверка из пункта tasks).
+- [x] Настройки читаются только в `app/settings.py`; значения лимитов по умолчанию — 120 с, 10 МБ, 6000 символов (тест); каждая настройка есть в `server/.env.example`.
+- [x] `git status` после `uv sync` и прогона проверки не показывает `.venv`, кешей ruff/mypy/pytest; `git check-ignore` подтверждает игнорирование `.env`, `data/`, `eval/audio/`, `eval/reports/`, `.tmp/`.
+- [x] `git ls-files --eol` показывает CRLF для `*.ps1` и LF для `*.sh`.
 
 ## Допущения
 

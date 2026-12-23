@@ -11,7 +11,7 @@
 | 3 | impl | [x] | `app/runtime.py` и `tests/conftest.py` |
 | 4 | impl | [x] | Приложение, `GET /v1/health` и точка входа `python -m app` |
 | 5 | impl | [x] | Единая проверка `scripts/check.ps1` и `scripts/check.sh` |
-| 6 | check | [ ] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
+| 6 | check | [x] | Контрольная точка: критерии готовности плана и цикл событий под Uvicorn |
 | 7 | review | [ ] | Сводка для человека и [вы] проверка на целевом ПК |
 
 ## Пункты
@@ -97,7 +97,7 @@
 **Готово, когда:** из корня проекта `./scripts/check.ps1` (PowerShell) и `./scripts/check.sh` (Git Bash или Linux) завершаются с кодом 0.
 **Заметки:** Оба скрипта перед каждым шагом печатают `==> [server] <шаг>`, при ошибке — `FAILED: [server] <шаг> (exit code N)` и выходят с кодом упавшей команды; в конце — `All checks passed.`. `check.ps1` выполняет шаги внутри `Push-Location`/`Pop-Location` (`finally`), поэтому текущий каталог вызывающей сессии не меняется. В `check.sh` путь — от `BASH_SOURCE[0]`, код возврата шага сохраняется явно, чтобы вывести строку `FAILED` до выхода (при `set -e` иначе скрипт завершился бы молча). Проверено в Windows (PowerShell 7 и Git Bash): оба — 13 passed, код 0. Временный `server/tests/test_tmp_ruff_error.py` с неиспользуемым импортом: оба скрипта остановились на `ruff check` с кодом 1 (F401), файл удалён. `git ls-files --eol scripts/`: `check.ps1` — `i/lf w/crlf attr/text eol=crlf`, `check.sh` — `i/lf w/lf attr/text eol=lf`, режим `100755`; рабочая копия `check.ps1` после создания была в LF и вручную приведена к CRLF (как при checkout). Раздел «Команды» `AGENTS.md` совпадает с фактическими командами — не менялся. `docs/code-quality.md` описывает целевой состав проверки (PostgreSQL, актуальность OpenAPI и JSON-схем) — эти шаги добавят планы 02, 04, 05 (шаг 3), поэтому документ не менялся.
 
-### 6. [ ] check — Контрольная точка: критерии готовности плана и цикл событий под Uvicorn
+### 6. [x] check — Контрольная точка: критерии готовности плана и цикл событий под Uvicorn
 
 **Предусловия:** пункты 1–5
 **Контекст:** plan.md «Критерии готовности», «Риски»; docs/stages.md «Цикл этапа» (п. 7)
@@ -110,7 +110,17 @@
 5. Коммит `docs: mark A0-01 readiness criteria` с `A0-01 #6`, если менялись документы.
 
 **Готово, когда:** все критерии готовности в plan.md отмечены `[x]` с командами проверки в «Заметках», кроме проверки на целевом ПК человеком (пункт 7).
-**Заметки:** —
+**Заметки:** Все критерии выполнены, пункт `6a` не нужен. Проверено 2026-12-23 в Windows (PowerShell 7 и Git Bash) на чистом клоне коммита `cf4ba60` в `.tmp/clone`; в Linux не запускалось. По критериям plan.md:
+1. **Клон и `uv.lock`:** `git clone . .tmp/clone`, `uv sync` — код 0, создан `server/.venv` (Python 3.12.15); `uv sync --locked` — код 0, `sha256sum uv.lock` до и после совпадает.
+2. **Скрипты:** `./scripts/check.ps1` и `./scripts/check.sh` — 13 passed, код 0. С временным файлом `server/tests/test_tmp_probe.py` с ошибкой по очереди для `ruff check`, `ruff format --check`, `mypy`, `pytest` оба скрипта останавливались на нужном шаге с кодом 1.
+3. **Маркеры** (временные тесты): `uv run pytest` — 13 passed, 2 deselected; `-m gpu` — 1 passed, 14 deselected; `-m audio` — 1 passed, 14 deselected; неизвестный маркер — ошибка сбора, код 2.
+4. **Health:** `uv run python -m app` слушает `127.0.0.1:8000`, `Invoke-WebRequest http://127.0.0.1:8000/v1/health` — `200`, `{"status":"ok"}`; тесты `test_health.py` проходят.
+5. **Цикл событий:** в журнале старта Uvicorn — `INFO:     Event loop: _WindowsSelectorEventLoop`; `test_test_event_loop_is_selector_loop` — PASSED. Процесс остановлен, порт свободен.
+6. **Настройки:** поиск `os.environ`, `getenv`, `import os` и `print(` по `server/app/` ничего не нашёл; `test_defaults_match_technical_design` и `test_every_setting_is_documented_in_env_example` — PASSED.
+7. **Git:** `git status --short` после `uv sync` и обеих проверок пуст; `git check-ignore -v` выводит правило для всех путей из пункта 1, для `server/.env.example` — код 1.
+8. **Окончания строк:** `git ls-files --eol scripts/` — `check.ps1` `w/crlf`, `check.sh` `w/lf`.
+
+Каталог `.tmp/` удалён.
 
 ### 7. [ ] review — Сводка для человека и [вы] проверка на целевом ПК
 
