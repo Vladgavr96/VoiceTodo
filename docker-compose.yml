@@ -1,0 +1,27 @@
+# Local PostgreSQL for development and tests (docs/operations.md, §12).
+# The project name is fixed so that a clone in another directory reuses the same volume.
+name: voicetodo
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: voicetodo
+      POSTGRES_DB: voicetodo
+      # Open password for the local database only, never for production (docs/security.md, "Секреты").
+      # PostgreSQL applies it only when the volume is first created.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voicetodo}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Since version 18 the image declares its volume here and keeps data in 18/docker.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # TCP, not the socket: the temporary server used during initialization listens only on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "voicetodo", "-d", "voicetodo"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:

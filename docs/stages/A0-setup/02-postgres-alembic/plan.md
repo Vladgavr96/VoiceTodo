@@ -1,6 +1,6 @@
 # А0-02. PostgreSQL, Alembic и тестовая база
 
-**Статус:** approved
+**Статус:** in-progress
 **Epic:** [А0. Подготовка](../epic.md) · **Зависит от планов:** 01 · **Разделы ТЗ:** §4, §12, §15 · **ADR:** —
 **Tasks:** [tasks.md](tasks.md)
 

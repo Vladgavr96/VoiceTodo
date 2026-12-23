@@ -6,7 +6,7 @@
 
 | № | Тип | Статус | Пункт |
 |---|---|---|---|
-| 1 | impl | [ ] | `docker-compose.yml` с PostgreSQL 18 |
+| 1 | impl | [x] | `docker-compose.yml` с PostgreSQL 18 |
 | 2 | impl | [ ] | Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL` |
 | 3 | impl | [ ] | `Clock`: системный и управляемый источник времени |
 | 4 | impl | [ ] | `app/db/` и конфигурация Alembic |
@@ -16,7 +16,7 @@
 
 ## Пункты
 
-### 1. [ ] impl — `docker-compose.yml` с PostgreSQL 18
+### 1. [x] impl — `docker-compose.yml` с PostgreSQL 18
 
 **Предусловия:** — ; ветка `a0-02/postgres-alembic` создана от `main`
 **Контекст:** plan.md «Объём», «Допущения» (имя проекта, порт), «Риски» (том, порт); §12 ТЗ; docs/operations.md «Компоненты»; docs/security.md «Секреты», «Сетевая экспозиция»; docs/agent-workflow.md §1, §8
@@ -29,7 +29,7 @@
 5. Коммит `chore: add postgres compose service` с `A0-02 #1`.
 
 **Готово, когда:** `docker compose up -d --wait db` завершается с кодом 0, `docker compose port db 5432` выводит `127.0.0.1:5432`, а `docker compose exec db psql -U voicetodo -d voicetodo -c "SHOW server_version"` показывает версию 18.
-**Заметки:** —
+**Заметки:** Сервер — 18.7. Пароль переопределяется переменной `POSTGRES_PASSWORD` (действует только при создании тома). `pg_isready` проверяет `127.0.0.1`, а не сокет: временный сервер первичной инициализации слушает только сокет, и проверка через него могла бы сработать раньше времени.
 
 ### 2. [ ] impl — Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL`
 
