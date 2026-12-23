@@ -7,7 +7,7 @@
 | № | Тип | Статус | Пункт |
 |---|---|---|---|
 | 1 | impl | [x] | `docker-compose.yml` с PostgreSQL 18 |
-| 2 | impl | [ ] | Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL` |
+| 2 | impl | [x] | Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL` |
 | 3 | impl | [ ] | `Clock`: системный и управляемый источник времени |
 | 4 | impl | [ ] | `app/db/` и конфигурация Alembic |
 | 5 | impl | [ ] | Фикстуры тестовой базы и тесты с базой |
@@ -31,7 +31,7 @@
 **Готово, когда:** `docker compose up -d --wait db` завершается с кодом 0, `docker compose port db 5432` выводит `127.0.0.1:5432`, а `docker compose exec db psql -U voicetodo -d voicetodo -c "SHOW server_version"` показывает версию 18.
 **Заметки:** Сервер — 18.7. Пароль переопределяется переменной `POSTGRES_PASSWORD` (действует только при создании тома). `pg_isready` проверяет `127.0.0.1`, а не сокет: временный сервер первичной инициализации слушает только сокет, и проверка через него могла бы сработать раньше времени.
 
-### 2. [ ] impl — Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL`
+### 2. [x] impl — Зависимости и настройки `DATABASE_URL`, `TEST_DATABASE_URL`
 
 **Предусловия:** пункт 1
 **Контекст:** plan.md «Объём», «Допущения» (`TEST_DATABASE_URL`), «Вопросы к человеку» (пароль); docs/backend.md «Настройки»; docs/dependencies.md; docs/security.md «Секреты»; docs/datetime.md «Сервер»
@@ -45,7 +45,7 @@
 6. Коммит `feat(server): add database settings and dependencies` с `A0-02 #2`.
 
 **Готово, когда:** `./scripts/check.ps1` завершается с кодом 0, новые тесты настроек выполнены.
-**Заметки:** —
+**Заметки:** Сверх шагов: `hide_input_in_errors` в `Settings` и `repr=False` у обоих адресов — иначе pydantic выводит адрес с паролем в тексте ошибки и в `repr` (docs/security.md «Секреты»); на это есть тесты.
 
 ### 3. [ ] impl — `Clock`: системный и управляемый источник времени
 

@@ -30,10 +30,49 @@ def test_defaults_match_technical_design() -> None:
     assert settings.max_text_length == 6000
 
 
+def test_database_urls_default_to_local_compose_database() -> None:
+    settings = make_settings()
+
+    local_server = "postgresql+psycopg://voicetodo:voicetodo@127.0.0.1:5432"
+    assert str(settings.database_url) == f"{local_server}/voicetodo"
+    assert str(settings.test_database_url) == f"{local_server}/voicetodo_test"
+
+
 def test_environment_variable_overrides_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("MAX_TEXT_LENGTH", "100")
 
     assert make_settings().max_text_length == 100
+
+
+@pytest.mark.parametrize("name", ["DATABASE_URL", "TEST_DATABASE_URL"])
+def test_environment_variable_overrides_database_url(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    url = "postgresql+psycopg://user:example@localhost:5433/other"
+    monkeypatch.setenv(name, url)
+
+    assert str(getattr(make_settings(), name.lower())) == url
+
+
+@pytest.mark.parametrize("name", ["DATABASE_URL", "TEST_DATABASE_URL"])
+@pytest.mark.parametrize("scheme", ["postgresql", "postgresql+asyncpg", "sqlite"])
+def test_other_database_driver_is_rejected_without_exposing_password(
+    monkeypatch: pytest.MonkeyPatch, name: str, scheme: str
+) -> None:
+    monkeypatch.setenv(name, f"{scheme}://user:hidden-password@localhost:5432/other")
+
+    with pytest.raises(ValidationError, match=r"postgresql\+psycopg") as error:
+        make_settings()
+
+    assert "hidden-password" not in str(error.value)
+
+
+def test_settings_repr_does_not_expose_database_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    url = "postgresql+psycopg://user:hidden-password@localhost:5432/other"
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("TEST_DATABASE_URL", url)
+
+    assert "hidden-password" not in repr(make_settings())
 
 
 @pytest.mark.parametrize(
